@@ -35,11 +35,12 @@ const config: Phaser.Types.Core.GameConfig = {
   scene
 };
 
-new Phaser.Game(config);
+const game = new Phaser.Game(config);
 
 const requestStart = () => {
   window.__officeEscapeStartRequested = false;
-  scene.startRun();
+  const officeScene = game.scene.getScene("office") as OfficeScene | null;
+  (officeScene ?? scene).startRun();
 };
 
 window.__officeEscapeRequestStart = () => {
