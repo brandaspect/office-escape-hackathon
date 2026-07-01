@@ -39,7 +39,7 @@
       </div>
     </div>
     <script>
-      window.__officeEscapeStartRequested = false;
+      window.__officeEscapeStartRequested = new URLSearchParams(window.location.search).get("play") === "1";
       window.__officeEscapeRequestStart = function () {
         window.__officeEscapeStartRequested = true;
         window.dispatchEvent(new CustomEvent("office-escape-start-requested"));
