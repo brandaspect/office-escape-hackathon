@@ -38,6 +38,25 @@
         </div>
       </div>
     </div>
+    <script>
+      window.__officeEscapeStartRequested = false;
+      window.__officeEscapeRequestStart = function () {
+        window.__officeEscapeStartRequested = true;
+        window.dispatchEvent(new CustomEvent("office-escape-start-requested"));
+      };
+      document.addEventListener("click", function (event) {
+        if (event.target.closest("#start-button, #restart-button")) {
+          event.preventDefault();
+          window.__officeEscapeRequestStart();
+        }
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.code === "Enter" && document.querySelector("#start-screen.is-active, #end-screen.is-active")) {
+          event.preventDefault();
+          window.__officeEscapeRequestStart();
+        }
+      });
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

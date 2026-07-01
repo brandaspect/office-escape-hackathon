@@ -102,6 +102,9 @@ export class OfficeScene extends Phaser.Scene {
   }
 
   startRun() {
+    if (this.state.status === "playing") {
+      return;
+    }
     if (!this.player || !this.collectibles || !this.hazards) {
       this.pendingStart = true;
       return;

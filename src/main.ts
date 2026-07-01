@@ -3,6 +3,13 @@ import "./style.css";
 import { createHudAdapter } from "./phaser/adapters/hud";
 import { OfficeScene } from "./phaser/scenes/OfficeScene";
 
+declare global {
+  interface Window {
+    __officeEscapeStartRequested?: boolean;
+    __officeEscapeRequestStart?: () => void;
+  }
+}
+
 const hud = createHudAdapter();
 const scene = new OfficeScene(hud);
 
@@ -30,12 +37,18 @@ const config: Phaser.Types.Core.GameConfig = {
 
 new Phaser.Game(config);
 
-document.getElementById("start-button")?.addEventListener("click", () => scene.startRun());
-document.getElementById("restart-button")?.addEventListener("click", () => scene.startRun());
-window.addEventListener("keydown", (event) => {
-  const overlayIsActive = document.querySelector("#start-screen.is-active, #end-screen.is-active");
-  if (event.code === "Enter" && overlayIsActive) {
-    event.preventDefault();
-    scene.startRun();
-  }
-});
+const requestStart = () => {
+  window.__officeEscapeStartRequested = false;
+  scene.startRun();
+};
+
+window.__officeEscapeRequestStart = () => {
+  window.__officeEscapeStartRequested = true;
+  requestStart();
+};
+
+window.addEventListener("office-escape-start-requested", requestStart);
+
+if (window.__officeEscapeStartRequested) {
+  requestStart();
+}
