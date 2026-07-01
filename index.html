@@ -15,7 +15,7 @@
             <p class="kicker">London Hackathon Platformer</p>
             <h1>Office Escape</h1>
             <p class="lede">Leap the printers, dodge rolling chairs, grab coffee, and reach the lift before the office eats your afternoon.</p>
-            <button id="start-button" type="button">Start</button>
+            <a id="start-button" class="button" href="?play=1">Start</a>
           </div>
         </section>
         <section id="end-screen" class="screen" aria-label="Round result">
@@ -23,7 +23,7 @@
             <p id="result-kicker" class="kicker">Run Complete</p>
             <h2 id="result-title">You made it</h2>
             <p id="result-score">Score 0</p>
-            <button id="restart-button" type="button">Restart</button>
+            <a id="restart-button" class="button" href="?play=1">Restart</a>
           </div>
         </section>
         <div id="hud" class="hud" aria-live="polite">
@@ -45,7 +45,8 @@
         window.dispatchEvent(new CustomEvent("office-escape-start-requested"));
       };
       document.addEventListener("click", function (event) {
-        if (event.target.closest("#start-button, #restart-button")) {
+        var trigger = event.target.closest("#start-button, #restart-button");
+        if (trigger && trigger.tagName !== "A") {
           event.preventDefault();
           window.__officeEscapeRequestStart();
         }

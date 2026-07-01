@@ -74,7 +74,8 @@ export class OfficeScene extends Phaser.Scene {
 
     this.resetToMenu();
     window.dispatchEvent(new CustomEvent("office-escape-scene-ready"));
-    if (this.pendingStart || (window as StartWindow).__officeEscapeStartRequested) {
+    const requestedByUrl = new URLSearchParams(window.location.search).get("play") === "1";
+    if (this.pendingStart || requestedByUrl || (window as StartWindow).__officeEscapeStartRequested) {
       this.pendingStart = false;
       (window as StartWindow).__officeEscapeStartRequested = false;
       this.startRun();
