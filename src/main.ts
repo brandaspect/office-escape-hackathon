@@ -61,3 +61,9 @@ window.addEventListener("office-escape-scene-ready", () => {
 if (window.__officeEscapeStartRequested) {
   requestStart();
 }
+
+window.setInterval(() => {
+  if (window.__officeEscapeStartRequested) {
+    requestStart();
+  }
+}, 100);
