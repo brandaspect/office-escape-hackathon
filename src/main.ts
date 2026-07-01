@@ -38,9 +38,12 @@ const config: Phaser.Types.Core.GameConfig = {
 const game = new Phaser.Game(config);
 
 const requestStart = () => {
-  window.__officeEscapeStartRequested = false;
+  window.__officeEscapeStartRequested = true;
   const officeScene = game.scene.getScene("office") as OfficeScene | null;
-  (officeScene ?? scene).startRun();
+  if (officeScene?.isReady()) {
+    window.__officeEscapeStartRequested = false;
+    officeScene.startRun();
+  }
 };
 
 window.__officeEscapeRequestStart = () => {
@@ -49,6 +52,11 @@ window.__officeEscapeRequestStart = () => {
 };
 
 window.addEventListener("office-escape-start-requested", requestStart);
+window.addEventListener("office-escape-scene-ready", () => {
+  if (window.__officeEscapeStartRequested) {
+    requestStart();
+  }
+});
 
 if (window.__officeEscapeStartRequested) {
   requestStart();

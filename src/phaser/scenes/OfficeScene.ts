@@ -7,6 +7,7 @@ const FLOOR_Y = 492;
 const PLAYER_START = { x: 120, y: 410 };
 
 type SpriteGroup = Phaser.Physics.Arcade.StaticGroup;
+type StartWindow = Window & { __officeEscapeStartRequested?: boolean };
 
 export class OfficeScene extends Phaser.Scene {
   private state: OfficeRunState = createInitialState();
@@ -72,8 +73,10 @@ export class OfficeScene extends Phaser.Scene {
     this.enterKey = this.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.ENTER);
 
     this.resetToMenu();
-    if (this.pendingStart) {
+    window.dispatchEvent(new CustomEvent("office-escape-scene-ready"));
+    if (this.pendingStart || (window as StartWindow).__officeEscapeStartRequested) {
       this.pendingStart = false;
+      (window as StartWindow).__officeEscapeStartRequested = false;
       this.startRun();
     }
   }
@@ -128,6 +131,10 @@ export class OfficeScene extends Phaser.Scene {
       return true;
     });
     this.hud.update(this.state);
+  }
+
+  isReady() {
+    return Boolean(this.player && this.collectibles && this.hazards);
   }
 
   private resetToMenu() {
