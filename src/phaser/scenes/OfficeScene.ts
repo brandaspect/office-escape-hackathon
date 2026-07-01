@@ -20,6 +20,7 @@ export class OfficeScene extends Phaser.Scene {
   private exit!: Phaser.Physics.Arcade.Image;
   private lastGrounded = false;
   private elapsed = 0;
+  private pendingStart = false;
   private readonly hud: HudAdapter;
 
   constructor(hud: HudAdapter) {
@@ -71,6 +72,10 @@ export class OfficeScene extends Phaser.Scene {
     this.enterKey = this.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.ENTER);
 
     this.resetToMenu();
+    if (this.pendingStart) {
+      this.pendingStart = false;
+      this.startRun();
+    }
   }
 
   update(_: number, delta: number) {
@@ -97,6 +102,10 @@ export class OfficeScene extends Phaser.Scene {
   }
 
   startRun() {
+    if (!this.player || !this.collectibles || !this.hazards) {
+      this.pendingStart = true;
+      return;
+    }
     this.state = createInitialState();
     this.state.status = "playing";
     this.state.message = "Find the lift";
